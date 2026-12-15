@@ -20,12 +20,41 @@ public class ClinicsController(IClinicService clinicService) : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<Clinic>> GetById(int id , CancellationToken ct = default)
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<Clinic>> GetById(int id , CancellationToken ct = default)
     {
 
         var result = await clinicService.GetByIdAsync(id, ct);
         if (result is null) return NotFound();
         return Ok(result);
         
+    }
+
+    [HttpPost]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ClinicDto>> Create(CreateClinicDto dto, CancellationToken ct = default)
+    {
+        var result = await clinicService.CreateAsync(dto, ct);
+        return CreatedAtAction("GetById", new { id = result.Id }, result);
+    }
+
+    [HttpPut]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async IActionResult Update(int id, UpdateClinicDto dto, CancellationToken ct = default)
+    {
+        var result = await clinicService.DeleteAsync(id, dto , ct);
+        return result ? NoContent() : NotFound();
+    }
+    [HttpPut]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async IActionResult Delete(int id, UpdateClinicDto dto, CancellationToken ct = default)
+    {
+        var result = await clinicService.DeleteAsync(id, dto , ct);
+        return result ? NoContent() : NotFound();
     }
 }

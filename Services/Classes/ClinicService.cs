@@ -29,7 +29,7 @@ namespace ClinicMangementSystem.Services.Classes
             await clinicRepository.AddAsync(clinic, ct);
             return mapper.Map<CreateClinicDto>(clinic);
         }
-        public async Task<bool> UpdateAsync(int id ,UpdateClinicDto updateDto, CancellationToken cancellationToken = default)
+        public async Task<bool> DeleteAsync(int id ,UpdateClinicDto updateDto, CancellationToken cancellationToken = default)
         {
             var clinic = await clinicRepository.GetByIdAsync(id, cancellationToken);
             if(clinic is null) return false;
