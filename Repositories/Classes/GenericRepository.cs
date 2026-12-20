@@ -2,6 +2,7 @@
 using ClinicMangementSystem.Entities;
 using ClinicMangementSystem.Repositories.Inrerfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace ClinicMangementSystem.Repositories.Classes
 {
@@ -34,20 +35,14 @@ namespace ClinicMangementSystem.Repositories.Classes
             context.Remove(entity);
             return await SaveSync(cancellationToken);
         }
-
         private async Task<int> SaveSync(CancellationToken cancellationToken)
         {
-            try
-            {
-                return await context.SaveChangesAsync(cancellationToken);
+            return await context.SaveChangesAsync(cancellationToken);
+        }
 
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"An error occurred while saving changes: {ex.Message}");
-                return 0; // or throw; depending on how you want to handle the error
-
-            }
+        public async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicat, CancellationToken ct = default)
+        {
+            return await context.Set<TEntity>().AnyAsync(predicat, ct);
         }
     }
 }

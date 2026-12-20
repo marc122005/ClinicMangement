@@ -183,3 +183,6 @@ C:\Users\Marc\source\repos\ClinicMangementSystemSolution\ClinicMangementSystem\b
 C:\Users\Marc\source\repos\ClinicMangementSystemSolution\ClinicMangementSystem\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\Marc\source\repos\ClinicMangementSystemSolution\ClinicMangementSystem\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 C:\Users\Marc\source\repos\ClinicMangementSystemSolution\ClinicMangementSystem\obj\Debug\net10.0\ClinicMangementSystem.sourcelink.json
+C:\Users\Marc\source\repos\ClinicMangementSystemSolution\ClinicMangementSystem\bin\Debug\net10.0\DataSeeding\Files\doctors.json
+C:\Users\Marc\source\repos\ClinicMangementSystemSolution\ClinicMangementSystem\bin\Debug\net10.0\DataSeeding\Files\patients.json
+C:\Users\Marc\source\repos\ClinicMangementSystemSolution\ClinicMangementSystem\bin\Debug\net10.0\Postman\ClinicManagementSystem.postman_collection.json

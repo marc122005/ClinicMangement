@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
 using ClinicMangementSystem.DTOs.Clinics;
 using ClinicMangementSystem.Entities;
+using ClinicMangementSystem.Exceptions;
 using ClinicMangementSystem.Repositories.Inrerfaces;
 using ClinicMangementSystem.Services.Interfaces;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace ClinicMangementSystem.Services.Classes
 {
@@ -25,6 +27,9 @@ namespace ClinicMangementSystem.Services.Classes
 
         public async Task<CreateClinicDto> CreateAsync(CreateClinicDto createDto, CancellationToken ct = default)
         {
+            if (await clinicRepository.AnyAsync(c => c.Name == createDto.Name))
+                throw new ConflictException($"clinic with name:{createDto.Name} is already exsits");
+
             var clinic = mapper.Map<Clinic>(createDto);
             await clinicRepository.AddAsync(clinic, ct);
             return mapper.Map<CreateClinicDto>(clinic);
@@ -33,6 +38,9 @@ namespace ClinicMangementSystem.Services.Classes
         {
             var clinic = await clinicRepository.GetByIdAsync(id, cancellationToken);
             if(clinic is null) return false;
+
+            if (await clinicRepository.AnyAsync(c => c.Name == updateDto.Name))
+                throw new ConflictException($"clinic with name:{updateDto.Name} is already exsits");
 
             mapper.Map(updateDto, clinic);
             return await clinicRepository.UpdateAsync(clinic, cancellationToken) > 0;

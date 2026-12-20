@@ -5,7 +5,6 @@ namespace ClinicManagementSystem.DTOs.Doctor
 {
     public class CreateDoctorDto
     {
-        public int Id { get; set; }
         [Required]
         [MaxLength(100)]
         public string FullName { get; set; } = null!;

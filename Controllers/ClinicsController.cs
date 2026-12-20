@@ -22,7 +22,7 @@ public class ClinicsController(IClinicService clinicService) : ControllerBase
     [HttpGet("{id:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<Clinic>> GetById(int id , CancellationToken ct = default)
+    public async Task<ActionResult<Clinic>> GetById(int id , CancellationToken ct = default)
     {
 
         var result = await clinicService.GetByIdAsync(id, ct);
@@ -40,7 +40,7 @@ public class ClinicsController(IClinicService clinicService) : ControllerBase
         return CreatedAtAction("GetById", new { id = result.Id }, result);
     }
 
-    [HttpPut]
+    [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

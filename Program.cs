@@ -1,5 +1,6 @@
 using ClinicMangementSystem;
 using ClinicMangementSystem.Contexts;
+using ClinicMangementSystem.Exceptions;
 using ClinicMangementSystem.Profiles;
 using ClinicMangementSystem.Repositories.Classes;
 using ClinicMangementSystem.Repositories.Inrerfaces;
@@ -20,6 +21,12 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
 builder.Services.AddScoped<IClinicService, ClinicService>();
+builder.Services.AddScoped<IDoctorService, DoctorService>();
+builder.Services.AddScoped<IPatientService, PatientService>();
+
+// Global exception handling -> ProblemDetails responses
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 builder.Services.AddAutoMapper(config =>
 {
@@ -35,6 +42,9 @@ builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
 
+
+// Must be first in the pipeline so it catches exceptions from everything after it
+app.UseExceptionHandler();
 
 await app.MigrateAndSeedDatabase();
 
